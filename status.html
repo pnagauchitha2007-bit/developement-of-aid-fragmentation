@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AidWatch | Current Status - Global Development Aid Analytics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">AidWatch<span class="logo-dot">✦</span></div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="problem.html">Problem</a>
+                <a href="status.html" class="active">Status</a>
+                <a href="existing.html">Existing Efforts</a>
+                <a href="solutions.html">Solutions</a>
+                <a href="dashboard.html">Dashboard</a>
+            </div>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <h1>Current Status</h1>
+            <p>Where global development aid stands today — data-driven insights</p>
+        </section>
+
+        <section class="status-summary">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <i class="fas fa-globe-americas"></i>
+                    <div class="summary-value">$204.5B</div>
+                    <div class="summary-label">Total ODA (2024)</div>
+                    <div class="summary-trend positive">↑ 8.2% from 2023</div>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-building"></i>
+                    <div class="summary-value">1,247</div>
+                    <div class="summary-label">Active Projects</div>
+                    <div class="summary-trend positive">↑ 156 new</div>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <div class="summary-value">154</div>
+                    <div class="summary-label">Recipient Countries</div>
+                    <div class="summary-trend">Global coverage</div>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="summary-value">28%</div>
+                    <div class="summary-label">to Sub-Saharan Africa</div>
+                    <div class="summary-trend">Largest region</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="status-charts">
+            <div class="chart-row">
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-pie"></i> Aid by Sector (2024)</h3>
+                    <canvas id="sectorChart" width="400" height="300"></canvas>
+                    <div class="chart-insight">Health and Education receive over 50% of sector-allocated aid</div>
+                </div>
+                <div class="chart-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Regional Distribution</h3>
+                    <canvas id="regionChart" width="400" height="300"></canvas>
+                    <div class="chart-insight">Sub-Saharan Africa remains the top recipient region</div>
+                </div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-card full-width">
+                    <h3><i class="fas fa-chart-line"></i> Aid Trends (2015-2024)</h3>
+                    <canvas id="trendChart" width="800" height="300"></canvas>
+                    <div class="chart-insight">Steady growth with acceleration post-2020</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="key-findings">
+            <div class="container">
+                <h2>Key Findings & Insights</h2>
+                <div class="findings-list">
+                    <div class="finding">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Global aid reached an all-time high of <strong>$204.5 billion</strong> in 2024, continuing a decade-long upward trend</span>
+                    </div>
+                    <div class="finding">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Sub-Saharan Africa receives <strong>28%</strong> of total bilateral aid, followed by South & Central Asia at 19%</span>
+                    </div>
+                    <div class="finding">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Health sector funding increased by <strong>15%</strong> post-pandemic, now representing 24% of total sector aid</span>
+                    </div>
+                    <div class="finding">
+                        <i class="fas fa-cloud-rain"></i>
+                        <span>Climate adaptation aid grew <strong>34%</strong> year-over-year, reaching $38.5 billion in 2024</span>
+                    </div>
+                    <div class="finding">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Education aid increased by <strong>11%</strong>, with focus on girls' education initiatives</span>
+                    </div>
+                    <div class="finding">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Top 5 donors account for <strong>65%</strong> of total ODA: USA, Germany, UK, Japan, France</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="top-donors">
+            <div class="container">
+                <h2>Top Donor Countries</h2>
+                <div class="donor-grid">
+                    <div class="donor-card">
+                        <div class="donor-rank">1</div>
+                        <div class="donor-name">United States</div>
+                        <div class="donor-amount">$38.2B</div>
+                        <div class="donor-share">18.7% of total</div>
+                    </div>
+                    <div class="donor-card">
+                        <div class="donor-rank">2</div>
+                        <div class="donor-name">Germany</div>
+                        <div class="donor-amount">$32.1B</div>
+                        <div class="donor-share">15.7% of total</div>
+                    </div>
+                    <div class="donor-card">
+                        <div class="donor-rank">3</div>
+                        <div class="donor-name">United Kingdom</div>
+                        <div class="donor-amount">$28.4B</div>
+                        <div class="donor-share">13.9% of total</div>
+                    </div>
+                    <div class="donor-card">
+                        <div class="donor-rank">4</div>
+                        <div class="donor-name">Japan</div>
+                        <div class="donor-amount">$24.6B</div>
+                        <div class="donor-share">12.0% of total</div>
+                    </div>
+                    <div class="donor-card">
+                        <div class="donor-rank">5</div>
+                        <div class="donor-name">France</div>
+                        <div class="donor-amount">$22.3B</div>
+                        <div class="donor-share">10.9% of total</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="data-quality">
+            <div class="container">
+                <div class="quality-card">
+                    <h3><i class="fas fa-clipboard-list"></i> Data Coverage & Quality</h3>
+                    <div class="quality-metrics">
+                        <div class="quality-item">
+                            <span class="quality-label">IATI Coverage</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 78%">78%</div></div>
+                        </div>
+                        <div class="quality-item">
+                            <span class="quality-label">Real-time Reporting</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 34%">34%</div></div>
+                        </div>
+                        <div class="quality-item">
+                            <span class="quality-label">Geospatial Data</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 42%">42%</div></div>
+                        </div>
+                        <div class="quality-item">
+                            <span class="quality-label">Impact Data Available</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 31%">31%</div></div>
+                        </div>
+                    </div>
+                    <p class="quality-note">Significant gaps remain in real-time reporting and impact data availability</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Want to explore more?</h2>
+                <p>Access our interactive dashboard for deeper insights and custom analytics.</p>
+                <a href="dashboard.html" class="btn-primary">Launch Dashboard <i class="fas fa-chart-line"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">AidWatch ✦</div>
+            <p>Empowering transparent development aid worldwide</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Status page charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sector chart (Doughnut)
+            const sectorCtx = document.getElementById('sectorChart')?.getContext('2d');
+            if (sectorCtx) {
+                new Chart(sectorCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Health', 'Education', 'Infrastructure', 'Agriculture', 'Governance', 'Other'],
+                        datasets: [{
+                            data: [28, 22, 18, 12, 10, 10],
+                            backgroundColor: ['#ff6b8b', '#8b3a5c', '#6b1e3f', '#ffb3c6', '#4e132e', '#ff8aa8'],
+                            borderWidth: 0,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { font: { family: 'Inter' } } },
+                            tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.raw}%` } }
+                        }
+                    }
+                });
+            }
+            
+            // Region chart (Bar)
+            const regionCtx = document.getElementById('regionChart')?.getContext('2d');
+            if (regionCtx) {
+                new Chart(regionCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Sub-Saharan Africa', 'South & Central Asia', 'East Asia', 'Latin America', 'Middle East', 'Europe'],
+                        datasets: [{
+                            label: 'Aid Received (USD Billion)',
+                            data: [58, 42, 35, 28, 22, 15],
+                            backgroundColor: '#ff6b8b',
+                            borderRadius: 8,
+                            barPercentage: 0.7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { position: 'top' },
+                            tooltip: { callbacks: { label: (ctx) => `$${ctx.raw} Billion` } }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, title: { display: true, text: 'USD Billion' } }
+                        }
+                    }
+                });
+            }
+            
+            // Trend chart (Line)
+            const trendCtx = document.getElementById('trendChart')?.getContext('2d');
+            if (trendCtx) {
+                new Chart(trendCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                        datasets: [{
+                            label: 'Total Development Aid (USD Billion)',
+                            data: [142, 148, 155, 162, 168, 175, 182, 189, 198, 204],
+                            borderColor: '#6b1e3f',
+                            backgroundColor: 'rgba(107, 30, 63, 0.05)',
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: '#ff6b8b',
+                            pointBorderColor: '#fff',
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            tooltip: { callbacks: { label: (ctx) => `$${ctx.raw} Billion` } }
+                        },
+                        scales: {
+                            y: { beginAtZero: false, min: 120, title: { display: true, text: 'USD Billion' } }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+    <style>
+        /* Additional styles for status page */
+        .status-summary {
+            padding: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .summary-card i {
+            font-size: 2rem;
+            color: var(--pink);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--maroon);
+        }
+
+        .summary-label {
+            color: var(--gray-text);
+            font-size: 0.85rem;
+        }
+
+        .summary-trend {
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            color: var(--gray-text);
+        }
+
+        .summary-trend.positive {
+            color: var(--pink);
+        }
+
+        .chart-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-card h3 i {
+            color: var(--pink);
+            margin-right: 0.5rem;
+        }
+
+        .chart-insight {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: var(--pink-bg);
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            color: var(--gray-text);
+            text-align: center;
+        }
+
+        .top-donors {
+            padding: 3rem 2rem;
+            background: var(--pink-bg);
+        }
+
+        .top-donors h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--maroon);
+            margin-bottom: 2rem;
+        }
+
+        .donor-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .donor-card {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            gap: 1rem;
+            transition: all 0.2s;
+        }
+
+        .donor-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
+        }
+
+        .donor-rank {
+            width: 40px;
+            height: 40px;
+            background: var(--pink);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .donor-name {
+            flex: 1;
+            font-weight: 600;
+            color: var(--maroon);
+        }
+
+        .donor-amount {
+            font-weight: 800;
+            color: var(--maroon);
+            font-size: 1.2rem;
+        }
+
+        .donor-share {
+            color: var(--gray-text);
+            font-size: 0.85rem;
+            width: 100px;
+        }
+
+        .data-quality {
+            padding: 3rem 2rem;
+        }
+
+        .quality-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .quality-card h3 {
+            color: var(--maroon);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .quality-card h3 i {
+            color: var(--pink);
+            margin-right: 0.5rem;
+        }
+
+        .quality-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .quality-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .quality-label {
+            width: 160px;
+            font-weight: 500;
+            color: var(--maroon-light);
+        }
+
+        .progress-bar {
+            flex: 1;
+            background: var(--pink-light);
+            border-radius: 1rem;
+            overflow: hidden;
+            height: 28px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--pink), var(--maroon));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.5rem;
+            height: 100%;
+            border-radius: 1rem;
+        }
+
+        .quality-note {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-style: italic;
+            color: var(--gray-text);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .donor-card {
+                flex-wrap: wrap;
+            }
+            .donor-name {
+                flex: 100%;
+                order: 1;
+            }
+            .donor-amount, .donor-share {
+                order: 2;
+            }
+            .quality-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .progress-bar {
+                width: 100%;
+            }
+        }
+    </style>
+</body>
+</html>

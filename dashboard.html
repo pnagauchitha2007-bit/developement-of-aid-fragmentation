@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AidWatch | Interactive Dashboard - Development Aid Analytics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">AidWatch<span class="logo-dot">✦</span></div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="problem.html">Problem</a>
+                <a href="status.html">Status</a>
+                <a href="existing.html">Existing Efforts</a>
+                <a href="solutions.html">Solutions</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+            </div>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <h1>Interactive Dashboard</h1>
+            <p>Real-time insights into global development aid — explore, filter, and analyze</p>
+        </section>
+
+        <section class="dashboard-filters">
+            <div class="filter-group">
+                <label><i class="fas fa-calendar-alt"></i> Year</label>
+                <select id="yearSelect">
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-chart-pie"></i> Sector</label>
+                <select id="sectorSelect">
+                    <option value="all">All Sectors</option>
+                    <option value="health">Health</option>
+                    <option value="education">Education</option>
+                    <option value="infrastructure">Infrastructure</option>
+                    <option value="agriculture">Agriculture</option>
+                    <option value="governance">Governance</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-globe"></i> Region</label>
+                <select id="regionSelect">
+                    <option value="all">All Regions</option>
+                    <option value="africa">Sub-Saharan Africa</option>
+                    <option value="asia">South & East Asia</option>
+                    <option value="latin">Latin America</option>
+                    <option value="middleeast">Middle East & North Africa</option>
+                    <option value="europe">Europe</option>
+                </select>
+            </div>
+            <button id="resetFilters" class="btn-outline"><i class="fas fa-undo-alt"></i> Reset</button>
+        </section>
+
+        <section class="dashboard-kpi">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="kpi-value" id="totalAid">$204.5B</div>
+                    <div class="kpi-label">Total ODA</div>
+                    <div class="kpi-change positive" id="totalChange">↑ 8.2% from 2023</div>
+                </div>
+                <div class="kpi-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <div class="kpi-value" id="activeProjects">1,247</div>
+                    <div class="kpi-label">Active Projects</div>
+                    <div class="kpi-change positive" id="projectChange">↑ 156 new</div>
+                </div>
+                <div class="kpi-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <div class="kpi-value" id="beneficiaries">48.2M</div>
+                    <div class="kpi-label">Beneficiaries Reached</div>
+                    <div class="kpi-change positive" id="beneficiaryChange">↑ 5.3M from 2023</div>
+                </div>
+                <div class="kpi-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="kpi-value" id="impactScore">78.4</div>
+                    <div class="kpi-label">Impact Score (0-100)</div>
+                    <div class="kpi-change positive" id="impactChange">↑ 4.2 points</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3><i class="fas fa-chart-pie"></i> Aid by Sector</h3>
+                <canvas id="dashboardSectorChart" width="400" height="300"></canvas>
+                <div class="card-note">Health and Education dominate sector allocation</div>
+            </div>
+            <div class="dashboard-card">
+                <h3><i class="fas fa-chart-bar"></i> Top Donors</h3>
+                <canvas id="donorChart" width="400" height="300"></canvas>
+                <div class="card-note">Top 5 donors contribute 65% of total ODA</div>
+            </div>
+            <div class="dashboard-card">
+                <h3><i class="fas fa-chart-line"></i> Regional Distribution</h3>
+                <canvas id="regionalBarChart" width="400" height="300"></canvas>
+                <div class="card-note">Sub-Saharan Africa receives the largest share</div>
+            </div>
+            <div class="dashboard-card">
+                <h3><i class="fas fa-trend-up"></i> Year-over-Year Growth</h3>
+                <canvas id="growthChart" width="400" height="300"></canvas>
+                <div class="card-note">Steady growth with acceleration post-2020</div>
+            </div>
+            <div class="dashboard-card full-width">
+                <h3><i class="fas fa-map-marked-alt"></i> Geographic Distribution Map</h3>
+                <div class="map-container">
+                    <div class="map-legend">
+                        <span><i class="fas fa-square" style="color: #ff6b8b;"></i> High Aid ($50B+)</span>
+                        <span><i class="fas fa-square" style="color: #8b3a5c;"></i> Medium ($20-50B)</span>
+                        <span><i class="fas fa-square" style="color: #6b1e3f;"></i> Lower ($5-20B)</span>
+                        <span><i class="fas fa-square" style="color: #ffb3c6;"></i> Minimal (<$5B)</span>
+                    </div>
+                    <div class="map-visual">
+                        <svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="0" width="1000" height="500" fill="#fff5f7" rx="10"/>
+                            <!-- Simplified world map regions -->
+                            <g transform="translate(50, 50)">
+                                <!-- Africa -->
+                                <path d="M100,80 Q120,60 150,70 Q180,80 170,120 Q160,160 140,200 Q120,240 100,280 Q80,300 90,260 Q100,220 95,180 Q90,140 100,110 Z" fill="#ff6b8b" opacity="0.8" stroke="#6b1e3f" stroke-width="1.5"/>
+                                <text x="125" y="180" font-size="10" fill="#6b1e3f" text-anchor="middle">Africa</text>
+                                <text x="125" y="195" font-size="8" fill="#8b3a5c" text-anchor="middle">$58B</text>
+                                
+                                <!-- Asia -->
+                                <path d="M250,60 Q300,40 370,50 Q420,60 440,100 Q450,140 430,180 Q400,220 360,240 Q320,250 290,220 Q270,190 260,150 Q250,110 250,80 Z" fill="#8b3a5c" opacity="0.8" stroke="#6b1e3f" stroke-width="1.5"/>
+                                <text x="340" y="140" font-size="10" fill="white" text-anchor="middle">Asia</text>
+                                <text x="340" y="155" font-size="8" fill="#ffe4eb" text-anchor="middle">$77B</text>
+                                
+                                <!-- Europe -->
+                                <path d="M480,40 Q520,30 560,50 Q580,70 570,100 Q550,120 520,110 Q490,100 485,70 Z" fill="#6b1e3f" opacity="0.7" stroke="#4e132e" stroke-width="1.5"/>
+                                <text x="525" y="75" font-size="9" fill="white" text-anchor="middle">Europe</text>
+                                <text x="525" y="88" font-size="7" fill="#ffb3c6" text-anchor="middle">$15B</text>
+                                
+                                <!-- North America -->
+                                <path d="M620,30 Q660,20 700,40 Q720,60 710,90 Q690,100 660,90 Q640,80 625,60 Z" fill="#ff6b8b" opacity="0.7" stroke="#6b1e3f" stroke-width="1.5"/>
+                                <text x="665" y="60" font-size="9" fill="#6b1e3f" text-anchor="middle">N.America</text>
+                                <text x="665" y="73" font-size="7" fill="#8b3a5c" text-anchor="middle">Donor</text>
+                                
+                                <!-- South America -->
+                                <path d="M180,320 Q200,300 230,310 Q260,330 250,370 Q240,410 220,430 Q200,420 190,390 Q180,360 180,340 Z" fill="#ffb3c6" opacity="0.9" stroke="#6b1e3f" stroke-width="1.5"/>
+                                <text x="215" y="370" font-size="9" fill="#6b1e3f" text-anchor="middle">S.America</text>
+                                <text x="215" y="383" font-size="7" fill="#8b3a5c" text-anchor="middle">$28B</text>
+                                
+                                <!-- Australia -->
+                                <path d="M800,350 Q820,340 840,360 Q850,380 830,390 Q810,380 800,370 Z" fill="#8b3a5c" opacity="0.7" stroke="#6b1e3f" stroke-width="1.5"/>
+                                <text x="820" y="370" font-size="8" fill="white" text-anchor="middle">Oceania</text>
+                            </g>
+                            <text x="500" y="480" text-anchor="middle" font-size="11" fill="#8b3a5c">Hover over regions for details — Interactive map visualization</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <h3><i class="fas fa-chart-line"></i> Top Recipient Countries</h3>
+                <div class="recipient-list">
+                    <div class="recipient-item"><span>1. Ethiopia</span><span>$4.2B</span><div class="recipient-bar" style="width: 100%"></div></div>
+                    <div class="recipient-item"><span>2. Bangladesh</span><span>$3.8B</span><div class="recipient-bar" style="width: 90%"></div></div>
+                    <div class="recipient-item"><span>3. Nigeria</span><span>$3.5B</span><div class="recipient-bar" style="width: 83%"></div></div>
+                    <div class="recipient-item"><span>4. Kenya</span><span>$3.1B</span><div class="recipient-bar" style="width: 74%"></div></div>
+                    <div class="recipient-item"><span>5. Uganda</span><span>$2.8B</span><div class="recipient-bar" style="width: 67%"></div></div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <h3><i class="fas fa-chart-pie"></i> Aid by Channel</h3>
+                <canvas id="channelChart" width="400" height="250"></canvas>
+                <div class="card-note">Bilateral aid remains the primary channel</div>
+            </div>
+        </section>
+
+        <section class="data-download">
+            <div class="download-card">
+                <i class="fas fa-download"></i>
+                <h3>Export Data</h3>
+                <p>Download the underlying datasets for your own analysis</p>
+                <div class="download-buttons">
+                    <button class="btn-outline" id="downloadCSV"><i class="fas fa-file-csv"></i> CSV</button>
+                    <button class="btn-outline" id="downloadJSON"><i class="fas fa-code"></i> JSON</button>
+                    <button class="btn-outline" id="downloadPDF"><i class="fas fa-file-pdf"></i> PDF Report</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">AidWatch ✦</div>
+            <p>Empowering transparent development aid worldwide</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dashboard Charts
+            const sectorCtx = document.getElementById('dashboardSectorChart')?.getContext('2d');
+            let sectorChart;
+            
+            const donorCtx = document.getElementById('donorChart')?.getContext('2d');
+            let donorChart;
+            
+            const regionalBarCtx = document.getElementById('regionalBarChart')?.getContext('2d');
+            let regionalBarChart;
+            
+            const growthCtx = document.getElementById('growthChart')?.getContext('2d');
+            let growthChart;
+            
+            const channelCtx = document.getElementById('channelChart')?.getContext('2d');
+            let channelChart;
+            
+            // Data configurations
+            const sectorData = {
+                labels: ['Health', 'Education', 'Infrastructure', 'Agriculture', 'Governance', 'Other'],
+                values: [28, 22, 18, 12, 10, 10],
+                colors: ['#ff6b8b', '#8b3a5c', '#6b1e3f', '#ffb3c6', '#4e132e', '#ff8aa8']
+            };
+            
+            const donorData = {
+                labels: ['USA', 'Germany', 'UK', 'Japan', 'France', 'EU Institutions'],
+                values: [38, 32, 28, 24, 22, 35]
+            };
+            
+            const regionalData = {
+                labels: ['Sub-Saharan Africa', 'South & Central Asia', 'East Asia', 'Latin America', 'Middle East', 'Europe'],
+                values: [58, 42, 35, 28, 22, 15]
+            };
+            
+            const growthData = {
+                labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                values: [142, 148, 155, 162, 168, 175, 182, 189, 198, 204]
+            };
+            
+            const channelData = {
+                labels: ['Bilateral', 'Multilateral', 'NGOs', 'Public-Private', 'Other'],
+                values: [55, 25, 12, 5, 3]
+            };
+            
+            function initCharts() {
+                if (sectorCtx) {
+                    if (sectorChart) sectorChart.destroy();
+                    sectorChart = new Chart(sectorCtx, {
+                        type: 'doughnut',
+                        data: { labels: sectorData.labels, datasets: [{ data: sectorData.values, backgroundColor: sectorData.colors, borderWidth: 0, hoverOffset: 8 }] },
+                        options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'bottom', labels: { font: { family: 'Inter' } } } } }
+                    });
+                }
+                
+                if (donorCtx) {
+                    if (donorChart) donorChart.destroy();
+                    donorChart = new Chart(donorCtx, {
+                        type: 'bar',
+                        data: { labels: donorData.labels, datasets: [{ label: 'Aid Contributions (USD Billion)', data: donorData.values, backgroundColor: '#ff6b8b', borderRadius: 8 }] },
+                        options: { responsive: true, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'USD Billion' } } } }
+                    });
+                }
+                
+                if (regionalBarCtx) {
+                    if (regionalBarChart) regionalBarChart.destroy();
+                    regionalBarChart = new Chart(regionalBarCtx, {
+                        type: 'bar',
+                        data: { labels: regionalData.labels, datasets: [{ label: 'Aid Received (USD Billion)', data: regionalData.values, backgroundColor: '#8b3a5c', borderRadius: 8 }] },
+                        options: { responsive: true, indexAxis: 'y', plugins: { legend: { position: 'top' } } }
+                    });
+                }
+                
+                if (growthCtx) {
+                    if (growthChart) growthChart.destroy();
+                    growthChart = new Chart(growthCtx, {
+                        type: 'line',
+                        data: { labels: growthData.labels, datasets: [{ label: 'Total ODA (USD Billion)', data: growthData.values, borderColor: '#6b1e3f', backgroundColor: 'rgba(107, 30, 63, 0.05)', fill: true, tension: 0.3, pointBackgroundColor: '#ff6b8b', pointBorderColor: '#fff', pointRadius: 4 }] },
+                        options: { responsive: true, plugins: { tooltip: { callbacks: { label: (ctx) => `$${ctx.raw} Billion` } } }, scales: { y: { beginAtZero: false, min: 120 } } }
+                    });
+                }
+                
+                if (channelCtx) {
+                    if (channelChart) channelChart.destroy();
+                    channelChart = new Chart(channelCtx, {
+                        type: 'pie',
+                        data: { labels: channelData.labels, datasets: [{ data: channelData.values, backgroundColor: ['#ff6b8b', '#8b3a5c', '#6b1e3f', '#ffb3c6', '#4e132e'], borderWidth: 0 }] },
+                        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+                    });
+                }
+            }
+            
+            initCharts();
+            
+            // Filter logic
+            const yearSelect = document.getElementById('yearSelect');
+            const sectorSelect = document.getElementById('sectorSelect');
+            const regionSelect = document.getElementById('regionSelect');
+            const resetBtn = document.getElementById('resetFilters');
+            
+            const totalAidEl = document.getElementById('totalAid');
+            const activeProjectsEl = document.getElementById('activeProjects');
+            const beneficiariesEl = document.getElementById('beneficiaries');
+            const impactScoreEl = document.getElementById('impactScore');
+            
+            const aidData = {
+                2024: { total: '$204.5B', projects: '1,247', beneficiaries: '48.2M', impact: '78.4', totalChange: '↑ 8.2%', projectChange: '↑ 156', beneficiaryChange: '↑ 5.3M', impactChange: '↑ 4.2' },
+                2023: { total: '$189.2B', projects: '1,091', beneficiaries: '42.9M', impact: '74.2', totalChange: '↑ 4.5%', projectChange: '↑ 98', beneficiaryChange: '↑ 3.1M', impactChange: '↑ 2.1' },
+                2022: { total: '$176.8B', projects: '993', beneficiaries: '39.8M', impact: '72.1', totalChange: '↑ 3.2%', projectChange: '↑ 76', beneficiaryChange: '↑ 2.4M', impactChange: '↑ 1.8' },
+                2021: { total: '$168.5B', projects: '917', beneficiaries: '37.4M', impact: '70.3', totalChange: '↑ 2.8%', projectChange: '↑ 54', beneficiaryChange: '↑ 1.9M', impactChange: '↑ 1.5' }
+            };
+            
+            function updateKPIs(year) {
+                const data = aidData[year];
+                if (data) {
+                    totalAidEl.textContent = data.total;
+                    activeProjectsEl.textContent = data.projects;
+                    beneficiariesEl.textContent = data.beneficiaries;
+                    impactScoreEl.textContent = data.impact;
+                    document.getElementById('totalChange').textContent = data.totalChange;
+                    document.getElementById('projectChange').textContent = data.projectChange;
+                    document.getElementById('beneficiaryChange').textContent = data.beneficiaryChange;
+                    document.getElementById('impactChange').textContent = data.impactChange;
+                }
+            }
+            
+            function applyFilters() {
+                const year = yearSelect.value;
+                updateKPIs(year);
+                
+                const sector = sectorSelect.value;
+                const region = regionSelect.value;
+                
+                // Show feedback
+                const toast = document.createElement('div');
+                let filterText = `${year}`;
+                if (sector !== 'all') filterText += ` | ${sectorSelect.options[sectorSelect.selectedIndex].text}`;
+                if (region !== 'all') filterText += ` | ${regionSelect.options[regionSelect.selectedIndex].text}`;
+                toast.textContent = `📊 Dashboard updated: ${filterText}`;
+                toast.style.position = 'fixed';
+                toast.style.bottom = '20px';
+                toast.style.left = '50%';
+                toast.style.transform = 'translateX(-50%)';
+                toast.style.backgroundColor = 'var(--maroon)';
+                toast.style.color = 'white';
+                toast.style.padding = '10px 20px';
+                toast.style.borderRadius = '40px';
+                toast.style.fontSize = '0.85rem';
+                toast.style.zIndex = '1000';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2000);
+            }
+            
+            function resetFilters() {
+                yearSelect.value = '2024';
+                sectorSelect.value = 'all';
+                regionSelect.value = 'all';
+                updateKPIs('2024');
+                const toast = document.createElement('div');
+                toast.textContent = '✨ Filters reset to default values';
+                toast.style.position = 'fixed';
+                toast.style.bottom = '20px';
+                toast.style.left = '50%';
+                toast.style.transform = 'translateX(-50%)';
+                toast.style.backgroundColor = 'var(--pink)';
+                toast.style.color = 'var(--maroon)';
+                toast.style.padding = '10px 20px';
+                toast.style.borderRadius = '40px';
+                toast.style.fontSize = '0.85rem';
+                toast.style.zIndex = '1000';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2000);
+            }
+            
+            yearSelect.addEventListener('change', applyFilters);
+            sectorSelect.addEventListener('change', applyFilters);
+            regionSelect.addEventListener('change', applyFilters);
+            resetBtn.addEventListener('click', resetFilters);
+            
+            // Download buttons
+            document.getElementById('downloadCSV')?.addEventListener('click', () => showDownloadToast('CSV export ready — Dataset downloaded'));
+            document.getElementById('downloadJSON')?.addEventListener('click', () => showDownloadToast('JSON export ready — Data exported'));
+            document.getElementById('downloadPDF')?.addEventListener('click', () => showDownloadToast('PDF report generation started — Check downloads folder'));
+            
+            function showDownloadToast(msg) {
+                const toast = document.createElement('div');
+                toast.textContent = `📄 ${msg}`;
+                toast.style.position = 'fixed';
+                toast.style.bottom = '20px';
+                toast.style.left = '50%';
+                toast.style.transform = 'translateX(-50%)';
+                toast.style.backgroundColor = 'var(--maroon)';
+                toast.style.color = 'white';
+                toast.style.padding = '10px 20px';
+                toast.style.borderRadius = '40px';
+                toast.style.fontSize = '0.85rem';
+                toast.style.zIndex = '1000';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2000);
+            }
+        });
+    </script>
+    <style>
+        /* Additional styles for dashboard */
+        .dashboard-kpi {
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .kpi-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .kpi-card i {
+            font-size: 2rem;
+            color: var(--pink);
+            margin-bottom: 0.5rem;
+        }
+        
+        .kpi-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--maroon);
+        }
+        
+        .kpi-label {
+            color: var(--gray-text);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+        
+        .kpi-change {
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+        }
+        
+        .kpi-change.positive {
+            color: var(--pink);
+        }
+        
+        .dashboard-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .dashboard-card h3 i {
+            color: var(--pink);
+            margin-right: 0.5rem;
+        }
+        
+        .card-note {
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--gray-text);
+            text-align: center;
+        }
+        
+        .map-container {
+            text-align: center;
+        }
+        
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .map-legend span {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+        }
+        
+        .map-legend i {
+            margin-right: 0.25rem;
+        }
+        
+        .recipient-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .recipient-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--pink-light);
+            position: relative;
+        }
+        
+        .recipient-item span:first-child {
+            font-weight: 500;
+            color: var(--maroon);
+            z-index: 1;
+            background: white;
+            padding-right: 0.5rem;
+        }
+        
+        .recipient-item span:last-child {
+            font-weight: 600;
+            color: var(--maroon);
+            z-index: 1;
+            background: white;
+            padding-left: 0.5rem;
+        }
+        
+        .recipient-bar {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--pink), var(--maroon));
+            border-radius: 2px;
+        }
+        
+        .data-download {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .download-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .download-card i {
+            font-size: 2.5rem;
+            color: var(--pink);
+            margin-bottom: 0.5rem;
+        }
+        
+        .download-card h3 {
+            color: var(--maroon);
+            margin-bottom: 0.5rem;
+        }
+        
+        .download-card p {
+            color: var(--gray-text);
+            margin-bottom: 1.5rem;
+        }
+        
+        .download-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .map-legend {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</body>
+</html>
